@@ -11,8 +11,7 @@
     "name": "topbar",
 
     "modules-left": [
-      "hyprland/workspaces",
-      "custom/media"
+      "hyprland/workspaces"
     ],
     "modules-center": [
       "clock"
@@ -55,14 +54,6 @@
       "format": "MEM {percentage}%",
       "interval": 15,
       "tooltip": false
-    },
-    "custom/media": {
-      "exec": "playerctl -a metadata --format '{\"text\": \"{{artist}} - {{title}}\", \"class\": \"{{status}}\"}' 2>/dev/null | head -1",
-      "interval": 3,
-      "return-type": "json",
-      "format": "{}",
-      "tooltip": false,
-      "on-click": "playerctl play-pause"
     },
     "temperature": {
       "hwmon-path": "/sys/class/hwmon/hwmon4/temp1_input",
