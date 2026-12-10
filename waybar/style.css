@@ -1,0 +1,133 @@
+* {
+  font-family: "JetbrainsMono Nerd Font", "Jetbrains Mono", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: none;
+  background-image: none;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+window#waybar {
+  background: transparent;
+}
+
+window#waybar.topbar {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+window#waybar.bottombar {
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.modules-left {
+  padding-left: 5px;
+}
+
+.modules-right {
+  padding-right: 7px;
+}
+
+#custom-media {
+  margin: 0 35px;
+  color: #7e7e7e;
+}
+
+#custom-sdcard {
+  margin: 0 5px;
+}
+#workspaces {
+  margin: 0 -5px;
+}
+#clock {
+  color: #ffffff;
+}
+#network,
+#battery,
+#memory,
+#temperature {
+  color: #7e7e7e;
+  margin: 0 8px;
+}
+#bluetooth {
+  margin: 0 12px 0 -5px;
+}
+#pulseaudio {
+  margin: 0 12px 0 1px;
+  color: @ink;
+}
+
+#pulseaudio.muted,
+#pulseaudio.zero {
+color: #7e7e7e;
+}
+.modules-left > widget:first-child > * {
+  padding-left: 15;
+}
+
+.modules-right > widget:last-child > * {
+  padding-right: 15;
+}
+
+#workspaces {
+  padding: 0 5px;
+}
+
+#workspaces button {
+  padding: 0 8px;
+  color: rgba(237, 237, 237, 0.35);
+}
+
+#workspaces button:hover {
+  color: rgba(237, 237, 237, 0.8);
+}
+
+#workspaces button.active {
+  color: rgba(237, 237, 237, 0.95);
+}
+
+#workspaces button.urgent {
+  color: #ffffff;
+}
+
+#custom-sdcard {
+  color: #7e7e7e;
+}
+
+#clock,
+#custom-media.Playing,
+#custom-sdcard.active,
+#bluetooth.connected {
+  color: rgba(237, 237, 237, 0.95);
+}
+
+#battery.charging,
+#temperature.critical {
+  color: #ffffff;
+}
+
+#bluetooth {
+    color: #7e7e7e;
+    padding: 0 3px 0 0;
+}
+#bluetooth.on,
+#bluetooth.connected {
+    color: #ffffff;
+}
+#custom-media.Playing {
+  color: #cccccc;
+}
+
+#network:hover,
+#battery:hover,
+#memory:hover,
+#temperature:hover {
+  color: #ffffff;
+  transition: color 0.25s ease;
+}

@@ -1,0 +1,67 @@
+[
+  {
+    "layer": "top",
+    "position": "bottom",
+    "height": 40,
+    "margin-bottom": 0,
+    "margin-left": 35,
+    "margin-right": 21,
+    "spacing": 0,
+    "exclusive": true,
+    "name": "bottombar",
+    "modules-left": [
+      "bluetooth",
+      "pulseaudio",
+      "custom/sdcard"
+    ],
+    "modules-center": [],
+    "modules-right": [
+      "custom/media",
+      "clock"
+    ],
+    "pulseaudio": {
+      "format": "AUDIO {volume}%",
+      "format-muted": "AUDIO MUTED",
+      "format-zero": "AUDIO {volume}%",
+      "tooltip": false,
+      "scroll-step": 5,
+      "states": {
+        "zero": 0
+      }
+    },
+    "bluetooth": {
+      "format": "BLUETOOTH ON",
+      "format-on": "BLUETOOTH ON",
+      "format-off": "NO BLUETOOTH",
+      "format-disabled": "NO BLUETOOTH",
+      "format-no-controller": "NO BLUETOOTH",
+      "format-connected": "BLUETOOTH CONNECTED",
+      "format-connected-battery": "BLUETOOTH CONNECTED",
+      "tooltip": false,
+      "on-click": "blueman-manager",
+      "on-click-right": "rfkill toggle bluetooth"
+    },
+    "custom/sdcard": {
+      "exec": "if lsblk | grep -q 'sda1'; then echo '{\"text\": \"SD CARD ACTIVE\", \"class\": \"active\"}'; else echo '{\"text\": \"NO SD CARD\"}'; fi; udevadm monitor --subsystem=block | grep --line-buffered 'sda1' | while read -r line; do sleep 0.2; if lsblk | grep -q 'sda1'; then echo '{\"text\": \"SD CARD ACTIVE\", \"class\": \"active\"}'; else echo '{\"text\": \"NO SD CARD\"}'; fi; done",
+      "exec-on-start": true,
+      "format": "{}",
+      "return-type": "json",
+      "tooltip": false
+    },
+
+    "custom/media": {
+      "exec": "playerctl -a metadata --format '{\"text\": \"{{artist}} - {{title}}\", \"class\": \"{{status}}\"}' 2>/dev/null | head -1",
+      "interval": 3,
+      "return-type": "json",
+      "format": "{}",
+      "tooltip": false,
+      "on-click": "playerctl play-pause"
+    },
+    "clock": {
+      "format": "{:%d/%m/%Y}",
+      "format-alt": "{:%A}",
+      "tooltip": false,
+      "on-click": "mode"
+    }
+  }
+]
